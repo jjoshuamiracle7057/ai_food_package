@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoFPI PackWise AI — Food Packaging Recommendation Platform</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">PW</div>
+      <div>
+        <h1 data-i18n="appTitle">MoFPI PackWise AI</h1>
+        <p data-i18n="appSub">Hybrid Physics-Informed & ML Food Packaging Decision-Support Platform</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span id="connStatus" class="pill pill-online">● Online &amp; Synced</span>
+      <button id="langToggle" class="btn-ghost" type="button">हिन्दी / EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="context-banner" id="contextBanner">
+      <div class="stat-box">
+        <strong>₹92,651 Cr</strong>
+        <span data-i18n="statLoss">Annual Indian Postharvest Loss (CIPHET / Parl. 2023)</span>
+      </div>
+      <div class="stat-box">
+        <strong>~2.0%</strong>
+        <span data-i18n="statProc">Current F&amp;V Processing Level (MoFPI)</span>
+      </div>
+      <div class="stat-box">
+        <strong>GAB + Labuza + MAP</strong>
+        <span data-i18n="statPhysics">Deterministic Mass-Transfer &amp; Respiration Core</span>
+      </div>
+      <div class="stat-box">
+        <strong>FSSAI V-2025 &amp; PWM QR</strong>
+        <span data-i18n="statReg">Hard Regulatory Filter &amp; CPCB EPR Cat I–IV</span>
+      </div>
+    </section>
+
+    <section class="stakeholder-bar" aria-label="Stakeholder Workflow Mode">
+      <button class="role-btn" data-role="farmers_fpo" type="button">🌾 Farmers &amp; FPOs</button>
+      <button class="role-btn active" data-role="msme_startup" type="button">🏭 Food MSMEs &amp; Startups</button>
+      <button class="role-btn" data-role="converter" type="button">🧪 Packaging Converters</button>
+      <button class="role-btn" data-role="researcher_policy" type="button">🔬 Researchers &amp; Policy</button>
+    </section>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="recommenderTab" type="button" data-i18n="tabRec">AI Recommendation Engine</button>
+      <button class="tab-btn" data-tab="converterTab" type="button" data-i18n="tabConv">Series-Resistance Laminate Builder</button>
+      <button class="tab-btn" data-tab="workbenchTab" type="button" data-i18n="tabBench">Scientific Curves &amp; Export</button>
+      <button class="tab-btn" data-tab="libraryTab" type="button" data-i18n="tabLib">Polymers, FSSAI &amp; Indian Suppliers</button>
+      <button class="tab-btn" data-tab="feedbackTab" type="button" data-i18n="tabFeed">Field Defect Telemetry (NLP)</button>
+    </nav>
+
+    <!-- TAB 1: RECOMMENDATION ENGINE -->
+    <section id="recommenderTab" class="tab-panel active">
+      <div class="grid-main">
+        <aside class="card">
+          <h2 data-i18n="inputHeading">Commodity &amp; Distribution Inputs</h2>
+          <form id="recForm">
+            <div class="form-group">
+              <label for="commoditySelect" data-i18n="lblCommodity">Commodity Preset (ICAR / NIFTEM-T Defaults)</label>
+              <select id="commoditySelect" required></select>
+            </div>
+            <div id="commodityMeta" class="alert-box alert-info" style="margin-bottom:12px;"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shelfLifeInput" data-i18n="lblShelfLife">Target Shelf Life (days)</label>
+                <input id="shelfLifeInput" type="number" min="1" max="1095" value="120" required />
+              </div>
+              <div class="form-group">
+                <label for="storageModeSelect" data-i18n="lblStorage">Storage Chain</label>
+                <select id="storageModeSelect">
+                  <option value="ambient">Ambient (Indian Summer 35°C / 75% RH)</option>
+                  <option value="chilled">Chilled Cold Chain (8°C / 85% RH)</option>
+                  <option value="frozen">Frozen (-18°C / 85% RH)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="packMassInput">Pack Net Weight (kg)</label>
+                <input id="packMassInput" type="number" step="any" min="0.01" max="50" value="0.25" required />
+              </div>
+              <div class="form-group">
+                <label for="surfaceAreaInput">Package Area (m²)</label>
+                <input id="surfaceAreaInput" type="number" step="any" min="0.005" max="5" value="0.08" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="batchVolInput">Batch Volume (kg)</label>
+                <input id="batchVolInput" type="number" step="any" min="1" value="250" required />
+              </div>
+              <div class="form-group">
+                <label for="transportSelect">Transit Vibration / Stress</label>
+                <select id="transportSelect">
+                  <option value="low">Low (Local / Palletized)</option>
+                  <option value="moderate" selected>Moderate (Regional Truck)</option>
+                  <option value="high">High (Long-Haul / Rough Stacking)</option>
+                </select>
+              </div>
+            </div>
+
+            <details class="lab-overrides">
+              <summary>Tier 2: Optional Lab Overrides &amp; Climate Tuning</summary>
+              <div class="form-row" style="margin-top:8px;">
+                <div class="form-group">
+                  <label for="tempOverride">Temp (°C)</label>
+                  <input id="tempOverride" type="number" step="any" placeholder="Auto" />
+                </div>
+                <div class="form-group">
+                  <label for="rhOverride">Ambient RH (%)</label>
+                  <input id="rhOverride" type="number" step="any" placeholder="Auto" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="awInitOverride">Initial a_w (0–1)</label>
+                  <input id="awInitOverride" type="number" step="any" min="0.01" max="0.99" placeholder="Preset" />
+                </div>
+                <div class="form-group">
+                  <label for="awCritOverride">Critical a_w (0–1)</label>
+                  <input id="awCritOverride" type="number" step="any" min="0.05" max="0.99" placeholder="Preset" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phOverride">Product pH</label>
+                  <input id="phOverride" type="number" step="any" min="1" max="14" placeholder="Preset" />
+                </div>
+                <div class="form-group">
+                  <label for="fatOverride">Fat / Oil (%)</label>
+                  <input id="fatOverride" type="number" step="any" min="0" max="100" placeholder="Preset" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="respOverride">Respiration (mg CO2/kg/h)</label>
+                  <input id="respOverride" type="number" step="any" min="0" placeholder="Preset" />
+                </div>
+                <div class="form-group">
+                  <label for="perfDiaInput">Laser Pore Dia (µm)</label>
+                  <input id="perfDiaInput" type="number" step="any" min="30" max="1000" value="100" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="eprIdInput">PIBO / Brand EPR ID (PWM 2025 QR)</label>
+                <input id="eprIdInput" type="text" value="CPCB-PIBO-MH-2025-00418" />
+              </div>
+            </details>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Shelf-Life Weight</span><span id="wShelfVal">40%</span></div>
+              <input id="wShelf" type="range" min="0" max="100" value="40" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Unit Cost Weight</span><span id="wCostVal">35%</span></div>
+              <input id="wCost" type="range" min="0" max="100" value="35" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>EPR &amp; Carbon Weight</span><span id="wSustVal">25%</span></div>
+              <input id="wSust" type="range" min="0" max="100" value="25" />
+            </div>
+
+            <button class="btn-primary" type="submit" id="runSolverBtn" data-i18n="btnSolve">Run Hybrid Physics + ML Solver</button>
+          </form>
+        </aside>
+
+        <section>
+          <div class="results-header">
+            <div>
+              <h2 style="margin:0;">Ranked Packaging Specifications</h2>
+              <span id="resultsSummary" style="font-size:13px; color:var(--muted);">Select a commodity and run the solver.</span>
+            </div>
+            <button id="exportCsvBtn" class="btn-secondary" type="button">⬇ Export Results CSV</button>
+          </div>
+          <div id="recommendationsList"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: SERIES-RESISTANCE LAMINATE BUILDER -->
+    <section id="converterTab" class="tab-panel">
+      <div class="grid-main">
+        <div class="card">
+          <h3>Custom Multilayer Stack Builder</h3>
+          <p style="font-size:13px; color:var(--muted);">Select outer print web, barrier core, and inner sealant web to compute exact series-resistance OTR, WVTR, thickness, and FSSAI compatibility.</p>
+          <div class="form-group">
+            <label>Layer 1 (Outer Print Web)</label>
+            <select id="lamLayer1"></select>
+          </div>
+          <div class="form-group">
+            <label>Layer 2 (Optional Core Barrier)</label>
+            <select id="lamLayer2"></select>
+          </div>
+          <div class="form-group">
+            <label>Layer 3 (Inner Food-Contact Sealant)</label>
+            <select id="lamLayer3"></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Storage Temp (°C)</label>
+              <input id="lamTemp" type="number" value="35" />
+            </div>
+            <div class="form-group">
+              <label>External RH (%)</label>
+              <input id="lamRh" type="number" value="75" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Food pH</label>
+              <input id="lamPh" type="number" step="0.1" value="6.2" />
+            </div>
+            <div class="form-group">
+              <label>Thermal Process</label>
+              <select id="lamThermal">
+                <option value="none">Ambient / Cold</option>
+                <option value="hot_fill">Hot-Fill (&gt;85°C)</option>
+                <option value="retort_121c">Retort (121°C)</option>
+              </select>
+            </div>
+          </div>
+          <button id="solveLaminateBtn" class="btn-primary" type="button">Solve Series-Resistance Stack</button>
+        </div>
+
+        <div class="card" id="laminateResultCard">
+          <h3>Computed Laminate Specification</h3>
+          <p style="color:var(--muted); font-size:13px;">Run the stack builder to inspect composite permeability, CO2/N2 transmission, and ₹/unit economics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCIENTIFIC WORKBENCH -->
+    <section id="workbenchTab" class="tab-panel">
+      <div class="card">
+        <div class="results-header">
+          <div>
+            <h3 style="margin:0;">Biophysical &amp; Carbon Modeling Workbench</h3>
+            <span style="font-size:13px; color:var(--muted);">Plots dynamically reflect the #1 recommended compliant structure from the Recommendation Engine.</span>
+          </div>
+          <select id="workbenchCandidateSelect" style="width:auto; padding:6px 10px; border-radius:8px; border:1px solid var(--border);"></select>
+        </div>
+        <div class="workbench-grid">
+          <div>
+            <h4 id="chart1Title">GAB Moisture Sorption Isotherm / 48h MAP O2-CO2</h4>
+            <canvas id="chartPrimary" class="chart-canvas" width="520" height="260"></canvas>
+          </div>
+          <div>
+            <h4 id="chart2Title">Arrhenius Shelf-Life Decay (15°C–45°C) / Net Carbon</h4>
+            <canvas id="chartSecondary" class="chart-canvas" width="520" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MATERIAL & REGULATORY LIBRARY -->
+    <section id="libraryTab" class="tab-panel">
+      <div class="card" style="margin-bottom:18px; overflow-x:auto;">
+        <h3>Polymer &amp; Biopolymer Permeability Database (ASTM D3985 / F1249)</h3>
+        <table class="data-table" id="polymersTable"></table>
+      </div>
+      <div class="workbench-grid">
+        <div class="card">
+          <h3>FSSAI Version-V (Apr 2025) &amp; CPCB EPR Rules</h3>
+          <div id="rulesList"></div>
+        </div>
+        <div class="card">
+          <h3>Verified Indian Packaging Converters &amp; MOQ Tiers</h3>
+          <div id="suppliersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FIELD DEFECT TELEMETRY -->
+    <section id="feedbackTab" class="tab-panel">
+      <div class="grid-main">
+        <div class="card">
+          <h3>Report Field Packaging Defect (NLP Telemetry)</h3>
+          <form id="feedbackForm">
+            <div class="form-group">
+              <label for="fbCommodity">Commodity</label>
+              <select id="fbCommodity"></select>
+            </div>
+            <div class="form-group">
+              <label for="fbStructure">Packaging Structure Code</label>
+              <input id="fbStructure" type="text" value="MET_PET_PE" required />
+            </div>
+            <div class="form-group">
+              <label for="fbText">Observed Issue / Retailer Complaint</label>
+              <textarea id="fbText" rows="4" placeholder="e.g., Corner seal leak and soggy biscuits after monsoon truck transit..." required></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Analyze &amp; Log Defect</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Post-Market Defect Pattern Summary</h3>
+          <div id="feedbackSummary" style="margin-bottom:12px;"></div>
+          <div id="feedbackList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FOR QR & AUDIT CHECKLIST -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modalTitle" style="margin:0;">Details</h3>
+        <button id="closeModalBtn" class="btn-secondary" type="button">✕ Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

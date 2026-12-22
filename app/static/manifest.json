@@ -1,0 +1,9 @@
+{
+  "name": "MoFPI PackWise AI — Food Packaging Platform",
+  "short_name": "PackWise AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0f5132",
+  "description": "Hybrid physics-informed & ML food packaging recommendation platform for Indian FPOs, MSMEs, converters, and researchers."
+}
